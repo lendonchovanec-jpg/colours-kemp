@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colours of Ostrava — Kemp Evidence 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@700;900&family=Barlow:wght@300;400;500&display=swap');
+:root{--blk:#0a0a0a;--wh:#f5f2ed;--yl:#f5e500;--mid:#1a1a1a;--mu:#777;--bo:#303030;--ok:#00c853;--wa:#ffab00;--bl:#5577ff;--r:4px;--card:#111;--inp:#181818}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--blk);color:var(--wh);font-family:'Barlow',sans-serif;font-weight:300;min-height:100vh;-webkit-font-smoothing:antialiased}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:56px;border-bottom:1px solid var(--bo);background:rgba(10,10,10,.97);position:sticky;top:0;z-index:100}
+.nav-logo{text-decoration:none;display:flex;align-items:center}
+.ntab{padding:0 18px;height:56px;display:flex;align-items:center;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:none;background:transparent;color:var(--mu);border-bottom:2px solid transparent;transition:all .2s}
+.ntab.on{color:var(--yl);border-bottom-color:var(--yl)}
+.ntab:hover:not(.on){color:var(--wh)}
+.view{display:none}.view.on{display:block}
+.fw{max-width:700px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+.fhero{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--bo)}
+.fey{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.fh1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(30px,6vw,52px);text-transform:uppercase;letter-spacing:-.01em;line-height:1;margin-bottom:10px}
+.fdesc{font-size:14px;color:var(--mu);line-height:1.7}
+.lsw{display:inline-flex;border:1px solid var(--bo);border-radius:var(--r);overflow:hidden;margin-top:14px}
+.lbtn{padding:6px 18px;font-family:'Space Mono',monospace;font-size:11px;cursor:pointer;border:none;background:transparent;color:var(--mu);transition:all .15s}
+.lbtn.on{background:var(--yl);color:var(--blk);font-weight:700}
+.fsec{margin-bottom:1.75rem}
+.seclbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--yl);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.seclbl::after{content:'';flex:1;height:1px;background:var(--bo)}
+.notice{background:#0d0d00;border-left:3px solid var(--yl);padding:11px 14px;font-size:13px;color:#aaa;margin-bottom:1.75rem;border-radius:0 var(--r) var(--r) 0;line-height:1.6}
+.notice strong{color:var(--wh);font-weight:500}
+.kpills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kp{padding:13px 15px;border:2px solid var(--bo);border-radius:var(--r);cursor:pointer;background:var(--card);transition:border-color .15s,background .15s;text-align:left;width:100%}
+.kp .kn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;display:block;color:var(--wh);margin-bottom:2px;transition:color .15s}
+.kp .ks{font-size:11px;color:var(--mu)}
+.kp.on{border-color:var(--yl);background:#131100}
+.kp.on .kn{color:var(--yl)}
+.kp:hover:not(.on){border-color:#555}
+.dates-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+.dcard{background:var(--card);border:1px solid var(--bo);border-radius:var(--r);padding:14px}
+.dlbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:7px}
+.dval{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;color:var(--yl)}
+.dnote{font-size:11px;color:var(--mu);margin-top:4px}
+.dedit{font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);background:transparent;border:none;cursor:pointer;margin-top:7px;padding:0;text-decoration:underline;text-underline-offset:3px;display:block}
+.dedit:hover{color:var(--yl)}
+.dinputs{display:none;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.dinputs.on{display:grid}
+.mapsec{background:var(--card);border:1px solid var(--bo);border-radius:8px;padding:1.25rem;margin-bottom:1.75rem}
+.maptit{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+.mapimg{width:100%;border-radius:5px;display:block}
+.cnames{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cname{display:flex;align-items:center;gap:7px;padding:6px 12px;background:#0d0d0d;border:1px solid var(--bo);border-radius:var(--r)}
+.cdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.cname span{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pbar{display:flex;align-items:center;margin-bottom:1rem}
+.ppill{background:var(--yl);color:var(--blk);font-weight:700;padding:2px 11px;border-radius:100px;font-size:11px;font-family:'Space Mono',monospace;margin-left:10px}
+.pcard{background:var(--card);border:1px solid var(--bo);border-radius:8px;overflow:hidden;margin-bottom:12px;transition:border-color .2s}
+.pcard.first{border-color:#3d3900}
+.phead{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;cursor:pointer;user-select:none;transition:background .15s}
+.phead:hover{background:rgba(255,255,255,.02)}
+.pcard.open .phead{border-bottom:1px solid var(--bo)}
+.ptitle{display:flex;align-items:center;gap:11px}
+.pnum{background:var(--yl);color:var(--blk);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;font-family:'Space Mono',monospace}
+.ptxt{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.psum{font-size:11px;color:var(--mu);font-family:'Barlow',sans-serif;font-weight:300;text-transform:none;letter-spacing:0;margin-top:1px}
+.pacts{display:flex;align-items:center;gap:7px}
+.ptog{background:transparent;border:none;color:var(--mu);font-size:17px;cursor:pointer;transition:transform .2s;padding:2px;line-height:1}
+.pcard:not(.open) .ptog{transform:rotate(-90deg)}
+.prm{background:transparent;border:1px solid #2a1a1a;border-radius:var(--r);color:#554444;padding:3px 9px;font-family:'Space Mono',monospace;font-size:9px;cursor:pointer;transition:all .15s;text-transform:uppercase}
+.prm:hover{border-color:#ff4422;color:#ff4422}
+.pbody{padding:16px;display:none}
+.pcard.open .pbody{display:block}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.frow.one{grid-template-columns:1fr}
+.frow.czp{grid-template-columns:1fr 120px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.field label .req{color:var(--yl);margin-left:2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=password]{background:var(--inp);border:1px solid var(--bo);border-radius:var(--r);color:var(--wh);font-family:'Barlow',sans-serif;font-size:15px;padding:10px 12px;outline:none;transition:border-color .15s,background .15s;width:100%;-webkit-appearance:none;appearance:none}
+input:focus{border-color:var(--yl);background:#141400}
+input::placeholder{color:#383838}
+input.err{border-color:#cc2222 !important;background:#140000 !important}
+.drop{position:absolute;top:calc(100% + 3px);left:0;right:0;background:#1c1c1c;border:1px solid var(--yl);border-radius:var(--r);max-height:210px;overflow-y:auto;z-index:60;display:none;box-shadow:0 8px 28px rgba(0,0,0,.7)}
+.drop.on{display:block}
+.dopt{padding:9px 12px;font-size:13px;cursor:pointer;border-bottom:1px solid #222;transition:background .1s}
+.dopt:last-child{border-bottom:none}
+.dopt:hover,.dopt.hi{background:#1f1f00;color:var(--yl)}
+.dcode{font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);margin-left:5px}
+.aopt-m{font-size:13px;color:var(--wh);font-weight:500}
+.aopt-s{font-size:11px;color:var(--mu);margin-top:2px}
+.dload{padding:9px 12px;font-size:11px;color:var(--mu);font-family:'Space Mono',monospace}
+.forb{background:#100e00;border:1px solid #4a3a00;border-radius:var(--r);padding:13px 15px;margin-top:12px;display:none}
+.forb.on{display:block}
+.ftag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--wa);margin-bottom:11px;display:flex;align-items:center;gap:7px}
+.ftag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--wa);flex-shrink:0}
+.fnote{font-size:11px;color:#5a4800;margin-top:9px;font-style:italic;line-height:1.5}
+.addp{width:100%;padding:15px;border:2px dashed #252525;border-radius:8px;background:transparent;color:var(--mu);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:1.75rem}
+.addp:hover{border-color:var(--yl);color:var(--yl);background:#080800}
+.addp .pi{width:26px;height:26px;border:2px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;flex-shrink:0}
+.subsec{padding-top:1.75rem;border-top:1px solid var(--bo)}
+.subrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:1rem}
+.bp{background:var(--yl);color:var(--blk);border:none;border-radius:var(--r);padding:13px 34px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:opacity .15s,transform .1s}
+.bp:hover{opacity:.88}.bp:active{transform:scale(.98)}
+.bs{background:transparent;color:var(--mu);border:1px solid var(--bo);border-radius:var(--r);padding:12px 20px;font-family:'Space Mono',monospace;font-size:11px;cursor:pointer;transition:all .15s}
+.bs:hover{color:var(--wh);border-color:var(--wh)}
+.legal{font-size:11px;color:#444;line-height:1.6;max-width:500px}
+.succbox{background:#001a0a;border:1px solid var(--ok);border-radius:var(--r);padding:15px 18px;display:none;align-items:flex-start;gap:12px;margin-top:1.25rem}
+.succbox.on{display:flex}
+.sico{width:20px;height:20px;border-radius:50%;background:var(--ok);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#000;margin-top:1px}
+.stxt{font-size:14px;color:var(--ok);line-height:1.6}
+.ssub{font-size:12px;color:#007a30;margin-top:3px}
+.errbox{background:#120000;border:1px solid #660000;border-radius:var(--r);padding:11px 15px;display:none;font-size:13px;color:#ff6644;margin-top:11px;line-height:1.5}
+.errbox.on{display:block}
+.adminbar{display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:42px;background:#0a0a0a;border-bottom:1px solid var(--bo);font-family:'Space Mono',monospace;font-size:11px;color:var(--mu)}
+.aw{padding:1.5rem 1.5rem 3rem}
+.ahdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:10px}
+.atit{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;text-transform:uppercase}
+.atit span{color:var(--yl)}
+.srow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.sc{background:var(--mid);border:1px solid var(--bo);border-radius:var(--r);padding:11px 16px;min-width:80px}
+.sv{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:30px;color:var(--yl);line-height:1}
+.sv.wa{color:var(--wa)}.sv.ok{color:var(--ok)}.sv.bl{color:var(--bl);font-size:22px}
+.sl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-top:3px}
+.tabbar{display:flex;border-bottom:1px solid var(--bo);margin-bottom:1.25rem}
+.tabi{padding:8px 20px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:none;background:transparent;color:var(--mu);border-bottom:2px solid transparent;transition:all .15s;margin-bottom:-1px}
+.tabi.on{color:var(--yl);border-bottom-color:var(--yl)}
+.tabi:hover:not(.on){color:var(--wh)}
+.atools{display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap;align-items:center}
+.asrch{background:var(--mid);border:1px solid var(--bo);border-radius:var(--r);color:var(--wh);font-family:'Barlow',sans-serif;font-size:14px;padding:8px 12px;outline:none;flex:1;min-width:140px}
+.asrch:focus{border-color:var(--yl)}
+.asel{background:var(--mid);border:1px solid var(--bo);border-radius:var(--r);color:var(--wh);font-family:'Space Mono',monospace;font-size:11px;padding:8px 10px;outline:none;cursor:pointer;-webkit-appearance:none}
+.bx{background:transparent;color:var(--yl);border:1px solid var(--yl);border-radius:var(--r);padding:8px 14px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .15s;white-space:nowrap}
+.bx:hover{background:var(--yl);color:var(--blk)}
+.bx.wa{color:var(--wa);border-color:var(--wa)}.bx.wa:hover{background:var(--wa);color:var(--blk)}
+.bx.ok{color:var(--ok);border-color:var(--ok)}.bx.ok:hover{background:var(--ok);color:var(--blk)}
+.twrap{overflow-x:auto}
+.dt{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+.dt th{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);text-align:left;padding:8px 10px;border-bottom:1px solid var(--bo);white-space:nowrap}
+.dt td{padding:9px 10px;border-bottom:1px solid #161616;color:var(--wh);vertical-align:middle}
+.dt tr:hover td{background:#111}
+.dt tr.fr td{background:#0d0b00}
+.dt tr.fr:hover td{background:#141200}
+.badge{display:inline-block;padding:2px 7px;border-radius:100px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.05em;text-transform:uppercase}
+.bcz{background:#001a07;color:var(--ok);border:1px solid #0a4a1a}
+.bfo{background:#1a1000;color:var(--wa);border:1px solid #5a3500}
+.bke{background:#09091f;color:var(--bl);border:1px solid #1a1a44}
+.tv{color:var(--yl);font-weight:500}.te{color:#333}
+.ab{background:transparent;border:1px solid var(--bo);border-radius:var(--r);color:var(--mu);padding:3px 9px;font-size:11px;cursor:pointer;transition:all .15s;margin-right:3px}
+.ab:hover{color:var(--wh);border-color:var(--wh)}
+.ab.d:hover{color:#ff4422;border-color:#ff4422}
+.empty{text-align:center;padding:3rem;color:var(--mu);font-family:'Space Mono',monospace;font-size:12px}
+.loginwrap{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 56px);padding:2rem}
+.loginbox{background:var(--card);border:1px solid var(--bo);border-radius:8px;padding:2rem;width:100%;max-width:360px;text-align:center}
+.logintit{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;margin-bottom:5px}
+.loginsub{font-size:13px;color:var(--mu);margin-bottom:1.75rem;line-height:1.6}
+.loginerr{color:#ff6644;font-size:13px;margin-top:10px;min-height:20px}
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:300;align-items:center;justify-content:center;padding:1rem}
+.mo.on{display:flex}
+.mbox{background:#111;border:1px solid var(--bo);border-radius:8px;padding:1.5rem;width:100%;max-width:560px;max-height:90vh;overflow-y:auto}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--bo)}
+.mtit{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+.mcls{background:transparent;border:none;color:var(--mu);font-size:20px;cursor:pointer;padding:0;line-height:1}
+.mcls:hover{color:var(--wh)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mf{display:flex;flex-direction:column;gap:5px}
+.mf.full{grid-column:1/-1}
+.mf label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.macts{display:flex;gap:10px;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--bo)}
+.thi input{border-color:var(--yl) !important}
+.demo{position:fixed;bottom:14px;right:14px;background:var(--yl);color:var(--blk);font-family:'Space Mono',monospace;font-size:10px;font-weight:700;padding:4px 12px;border-radius:100px;z-index:999;pointer-events:none;letter-spacing:.06em}
+@media(max-width:600px){
+  .kpills,.dates-grid,.dinputs,.frow,.mgrid{grid-template-columns:1fr}
+  .frow.czp{grid-template-columns:1fr 100px}
+  .fw{padding:1.5rem 1rem 4rem}
+  .aw{padding:1rem}
+  .nav,.adminbar{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+<div class="demo">NÁHLED</div>
+
+<nav class="nav">
+  <a href="#" class="nav-logo" onclick="showView('form');return false">
+    <img src="logo.png" alt="Colours of Ostrava" style="height:32px;width:auto">
+  </a>
+  <div style="display:flex">
+    <button class="ntab on" id="nt-form" onclick="showView('form')">Formulář hosta</button>
+    <button class="ntab" id="nt-admin" onclick="showView('admin')">Admin</button>
+  </div>
+</nav>
+
+<!-- FORM -->
+<div id="view-form" class="view on">
+<div class="fw">
+  <div class="fhero">
+    <div class="fey" id="t-ey">Ubytovací karta · Kemp 2026</div>
+    <h1 class="fh1" id="t-h1">Registrace<br>ubytovaných</h1>
+    <p class="fdesc" id="t-desc">Vyplňte formulář před příjezdem do kempu. Přidejte všechny členy skupiny najednou.</p>
+    <div class="lsw" style="margin-top:14px">
+      <button class="lbtn on" id="lb-cz" onclick="setLang('cz')">CZ</button>
+      <button class="lbtn" id="lb-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <div class="notice" id="t-notice"><strong>Skupinová registrace:</strong> Přidejte všechny členy skupiny a odešlete najednou. Každá osoba bude evidována jako samostatný záznam.</div>
+
+  <div class="fsec">
+    <div class="seclbl" id="t-sk">Výběr kempu</div>
+    <div class="kpills">
+      <button class="kp on" data-kemp="Kemp Slezkoostravský hrad" onclick="pickKemp(this)">
+        <span class="kn">Slezkoostravský hrad</span><span class="ks">Kemp u hradu · stan / karavan</span>
+      </button>
+      <button class="kp" data-kemp="Chill Village" onclick="pickKemp(this)">
+        <span class="kn">Chill Village</span><span class="ks">Relaxační kemp</span>
+      </button>
+      <button class="kp" data-kemp="Tent Inn" onclick="pickKemp(this)">
+        <span class="kn">Tent Inn</span><span class="ks">Prémiové stany</span>
+      </button>
+      <button class="kp" data-kemp="ZTP Kemp" onclick="pickKemp(this)">
+        <span class="kn">ZTP Kemp</span><span class="ks">Bezbariérový přístup</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="fsec">
+    <div class="seclbl" id="t-sd">Termín pobytu</div>
+    <div class="dates-grid">
+      <div class="dcard">
+        <div class="dlbl" id="t-arrlbl">Datum příjezdu</div>
+        <div class="dval" id="arrdisp">14. 7. 2026</div>
+        <div class="dnote" id="t-arrnote">Kemp otevírá v 17:00</div>
+        <button class="dedit" id="dedit" onclick="toggleDates()">Změnit datum</button>
+      </div>
+      <div class="dcard">
+        <div class="dlbl" id="t-deplbl">Datum odjezdu</div>
+        <div class="dval" id="depdisp">19. 7. 2026</div>
+        <div class="dnote" id="t-depnote">Kemp zavírá v 13:00</div>
+      </div>
+    </div>
+    <div class="dinputs" id="dinputs">
+      <div class="field"><label id="t-arr">Datum příjezdu</label><input type="date" id="g-arr" value="2026-07-14" min="2026-07-14" max="2026-07-19" onchange="updDates()"></div>
+      <div class="field"><label id="t-dep">Datum odjezdu</label><input type="date" id="g-dep" value="2026-07-19" min="2026-07-14" max="2026-07-19" onchange="updDates()"></div>
+    </div>
+    <p style="font-size:11px;color:var(--mu);margin-top:9px;font-style:italic" id="t-tn">Číslo stanu / místa doplní pořadatel kempu po check-inu.</p>
+  </div>
+
+  <div class="mapsec">
+    <div class="maptit" id="t-maptit">Mapa kempů 2026</div>
+    <img src="mapa.jpg" alt="Mapa kempů Colours of Ostrava 2026" class="mapimg">
+    <div class="cnames">
+      <div class="cname"><div class="cdot" style="background:#f5e500"></div><span>Slezkoostravský hrad</span></div>
+      <div class="cname"><div class="cdot" style="background:#ff6600"></div><span>Tent Inn</span></div>
+      <div class="cname"><div class="cdot" style="background:#00c8a0"></div><span>ZTP Kemp</span></div>
+      <div class="cname"><div class="cdot" style="background:#5577ff"></div><span>Chill Village</span></div>
+    </div>
+  </div>
+
+  <div class="seclbl" id="t-pl">Osoby</div>
+  <div class="pbar">
+    <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--mu)" id="t-pinfo">Počet osob:</span>
+    <span class="ppill" id="pcnt">0</span>
+  </div>
+  <div id="pcont"></div>
+  <button class="addp" onclick="addPerson()" id="btn-add">
+    <div class="pi">+</div>
+    <span id="t-addlbl">Přidat další osobu</span>
+  </button>
+
+  <div class="subsec">
+    <div class="subrow">
+      <button class="bp" onclick="submitAll()"><span id="t-sub">Odeslat registraci</span></button>
+      <button class="bs" onclick="resetAll()"><span id="t-rst">Vymazat vše</span></button>
+    </div>
+    <p class="legal" id="t-legal">Odesláním souhlasíte se zpracováním osobních údajů v souladu s GDPR. Správce: Colour Production spol. s r.o.</p>
+  </div>
+  <div class="errbox" id="errbox"></div>
+  <div class="succbox" id="succbox">
+    <div class="sico">✓</div>
+    <div><div class="stxt" id="t-succ">Registrace odeslána!</div><div class="ssub" id="t-succsub">Těšíme se na vás na Colours of Ostrava 2026.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="view-admin" class="view">
+  <div id="loginview">
+    <div class="loginwrap">
+      <div class="loginbox">
+        <img src="logo.png" alt="Colours" style="height:40px;margin:0 auto 20px;display:block">
+        <div class="logintit">Admin přístup</div>
+        <div class="loginsub">Evidence ubytovaných<br>Colours of Ostrava Kemp 2026</div>
+        <div class="field" style="margin-bottom:12px;text-align:left"><label>Uživatelské jméno</label><input id="l-user" placeholder="admin" type="text"></div>
+        <div class="field" style="margin-bottom:20px;text-align:left"><label>Heslo</label><input id="l-pass" placeholder="••••••••" type="password"></div>
+        <button class="bp" style="width:100%;font-size:15px" onclick="doLogin()">Přihlásit se</button>
+        <div class="loginerr" id="loginerr"></div>
+        <p style="margin-top:14px;font-size:11px;color:#444;font-family:'Space Mono',monospace">Demo: admin / Colours2026!</p>
+      </div>
+    </div>
+  </div>
+  <div id="adminapp" style="display:none">
+    <div class="adminbar">
+      <span>Přihlášen: <strong id="a-user" style="color:var(--wh)"></strong></span>
+      <button class="bs" style="padding:4px 12px;font-size:10px" onclick="doLogout()">Odhlásit</button>
+    </div>
+    <div class="aw">
+      <div class="ahdr">
+        <div class="atit">Evidence <span>ubytovaných</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="bx" onclick="expCSV('all')">⬇ Export hosté</button>
+          <button class="bx wa" onclick="expCSV('foreign')">⬇ Export cizinci</button>
+          <button class="bx ok" onclick="openAdd()">+ Přidat ručně</button>
+        </div>
+      </div>
+      <div class="srow" id="srow"></div>
+      <div class="tabbar">
+        <button class="tabi on" onclick="switchTab('all',this)">Všichni hosté</button>
+        <button class="tabi" onclick="switchTab('foreign',this)">Cizinci (ŘSCP)</button>
+      </div>
+      <div class="atools">
+        <input class="asrch" type="text" placeholder="Hledat jméno, email, stan…" oninput="doFilter(this.value)">
+        <select class="asel" onchange="doKF(this.value)">
+          <option value="">Všechny kempy</option>
+          <option>Kemp Slezkoostravský hrad</option>
+          <option>Chill Village</option><option>Tent Inn</option><option>ZTP Kemp</option>
+        </select>
+        <button class="bs" style="padding:8px 12px;font-size:11px" onclick="renderTable()">↺</button>
+      </div>
+      <div class="twrap">
+        <table class="dt"><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+        <div class="empty" id="empty" style="display:none">Žádné záznamy.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="mo" id="modal">
+  <div class="mbox">
+    <div class="mhead"><span class="mtit" id="mtitle">Upravit</span><button class="mcls" onclick="closeMo()">✕</button></div>
+    <div class="mgrid" id="mbody"></div>
+    <div class="macts"><button class="bp" style="padding:11px 26px" onclick="saveMo()">Uložit</button><button class="bs" onclick="closeMo()">Zrušit</button></div>
+  </div>
+</div>
+
+<script>
+var COUNTRIES = [
+  {c:"AF",l:'🇦🇫 Afghánistán / Afghanistan'},
+  {c:"AL",l:'🇦🇱 Albánie / Albania'},
+  {c:"DZ",l:'🇩🇿 Alžírsko / Algeria'},
+  {c:"AD",l:'🇦🇩 Andorra'},
+  {c:"AO",l:'🇦🇴 Angola'},
+  {c:"AG",l:'🇦🇬 Antigua a Barbuda'},
+  {c:"AR",l:'🇦🇷 Argentina'},
+  {c:"AM",l:'🇦🇲 Arménie / Armenia'},
+  {c:"AU",l:'🇦🇺 Austrálie / Australia'},
+  {c:"AT",l:'🇦🇹 Rakousko / Austria'},
+  {c:"AZ",l:'🇦🇿 Ázerbájdžán / Azerbaijan'},
+  {c:"BS",l:'🇧🇸 Bahamy / Bahamas'},
+  {c:"BH",l:'🇧🇭 Bahrajn / Bahrain'},
+  {c:"BD",l:'🇧🇩 Bangladéš / Bangladesh'},
+  {c:"BB",l:'🇧🇧 Barbados'},
+  {c:"BY",l:'🇧🇾 Bělorusko / Belarus'},
+  {c:"BE",l:'🇧🇪 Belgie / Belgium'},
+  {c:"BZ",l:'🇧🇿 Belize'},
+  {c:"BJ",l:'🇧🇯 Benin'},
+  {c:"BT",l:'🇧🇹 Bhútán / Bhutan'},
+  {c:"BO",l:'🇧🇴 Bolívie / Bolivia'},
+  {c:"BA",l:'🇧🇦 Bosna a Hercegovina / Bosnia'},
+  {c:"BW",l:'🇧🇼 Botswana'},
+  {c:"BR",l:'🇧🇷 Brazílie / Brazil'},
+  {c:"BN",l:'🇧🇳 Brunej / Brunei'},
+  {c:"BG",l:'🇧🇬 Bulharsko / Bulgaria'},
+  {c:"BF",l:'🇧🇫 Burkina Faso'},
+  {c:"BI",l:'🇧🇮 Burundi'},
+  {c:"CV",l:'🇨🇻 Kapverdy / Cape Verde'},
+  {c:"KH",l:'🇰🇭 Kambodža / Cambodia'},
+  {c:"CM",l:'🇨🇲 Kamerun / Cameroon'},
+  {c:"CA",l:'🇨🇦 Kanada / Canada'},
+  {c:"CF",l:'🇨🇫 Středoafrická republika / CAR'},
+  {c:"TD",l:'🇹🇩 Čad / Chad'},
+  {c:"CL",l:'🇨🇱 Chile'},
+  {c:"CN",l:'🇨🇳 Čína / China'},
+  {c:"CO",l:'🇨🇴 Kolumbie / Colombia'},
+  {c:"KM",l:'🇰🇲 Komory / Comoros'},
+  {c:"CG",l:'🇨🇬 Kongo / Congo'},
+  {c:"CD",l:'🇨🇩 DR Kongo / DR Congo'},
+  {c:"CR",l:'🇨🇷 Kostarika / Costa Rica'},
+  {c:"HR",l:'🇭🇷 Chorvatsko / Croatia'},
+  {c:"CU",l:'🇨🇺 Kuba / Cuba'},
+  {c:"CY",l:'🇨🇾 Kypr / Cyprus'},
+  {c:"CZ",l:'🇨🇿 Česká republika / Czech Republic'},
+  {c:"DK",l:'🇩🇰 Dánsko / Denmark'},
+  {c:"DJ",l:'🇩🇯 Džibutsko / Djibouti'},
+  {c:"DM",l:'🇩🇲 Dominika / Dominica'},
+  {c:"DO",l:'🇩🇴 Dominikánská republika / Dominican Rep.'},
+  {c:"EC",l:'🇪🇨 Ekvádor / Ecuador'},
+  {c:"EG",l:'🇪🇬 Egypt'},
+  {c:"SV",l:'🇸🇻 Salvador / El Salvador'},
+  {c:"GQ",l:'🇬🇶 Rovníková Guinea / Eq. Guinea'},
+  {c:"ER",l:'🇪🇷 Eritrea'},
+  {c:"EE",l:'🇪🇪 Estonsko / Estonia'},
+  {c:"SZ",l:'🇸🇿 Svazijsko / Eswatini'},
+  {c:"ET",l:'🇪🇹 Etiopie / Ethiopia'},
+  {c:"FJ",l:'🇫🇯 Fidži / Fiji'},
+  {c:"FI",l:'🇫🇮 Finsko / Finland'},
+  {c:"FR",l:'🇫🇷 Francie / France'},
+  {c:"GA",l:'🇬🇦 Gabon'},
+  {c:"GM",l:'🇬🇲 Gambie / Gambia'},
+  {c:"GE",l:'🇬🇪 Gruzie / Georgia'},
+  {c:"DE",l:'🇩🇪 Německo / Germany'},
+  {c:"GH",l:'🇬🇭 Ghana'},
+  {c:"GR",l:'🇬🇷 Řecko / Greece'},
+  {c:"GD",l:'🇬🇩 Grenada'},
+  {c:"GT",l:'🇬🇹 Guatemala'},
+  {c:"GN",l:'🇬🇳 Guinea'},
+  {c:"GW",l:'🇬🇼 Guinea-Bissau'},
+  {c:"GY",l:'🇬🇾 Guyana'},
+  {c:"HT",l:'🇭🇹 Haiti'},
+  {c:"HN",l:'🇭🇳 Honduras'},
+  {c:"HU",l:'🇭🇺 Maďarsko / Hungary'},
+  {c:"IS",l:'🇮🇸 Island / Iceland'},
+  {c:"IN",l:'🇮🇳 Indie / India'},
+  {c:"ID",l:'🇮🇩 Indonésie / Indonesia'},
+  {c:"IR",l:'🇮🇷 Írán / Iran'},
+  {c:"IQ",l:'🇮🇶 Irák / Iraq'},
+  {c:"IE",l:'🇮🇪 Irsko / Ireland'},
+  {c:"IL",l:'🇮🇱 Izrael / Israel'},
+  {c:"IT",l:'🇮🇹 Itálie / Italy'},
+  {c:"JM",l:'🇯🇲 Jamajka / Jamaica'},
+  {c:"JP",l:'🇯🇵 Japonsko / Japan'},
+  {c:"JO",l:'🇯🇴 Jordánsko / Jordan'},
+  {c:"KZ",l:'🇰🇿 Kazachstán / Kazakhstan'},
+  {c:"KE",l:'🇰🇪 Keňa / Kenya'},
+  {c:"KI",l:'🇰🇮 Kiribati'},
+  {c:"KP",l:'🇰🇵 Severní Korea / North Korea'},
+  {c:"KR",l:'🇰🇷 Jižní Korea / South Korea'},
+  {c:"KW",l:'🇰🇼 Kuvajt / Kuwait'},
+  {c:"KG",l:'🇰🇬 Kyrgyzstán / Kyrgyzstan'},
+  {c:"LA",l:'🇱🇦 Laos'},
+  {c:"LV",l:'🇱🇻 Lotyšsko / Latvia'},
+  {c:"LB",l:'🇱🇧 Libanon / Lebanon'},
+  {c:"LS",l:'🇱🇸 Lesotho'},
+  {c:"LR",l:'🇱🇷 Libérie / Liberia'},
+  {c:"LY",l:'🇱🇾 Libye / Libya'},
+  {c:"LI",l:'🇱🇮 Lichtenštejnsko / Liechtenstein'},
+  {c:"LT",l:'🇱🇹 Litva / Lithuania'},
+  {c:"LU",l:'🇱🇺 Lucembursko / Luxembourg'},
+  {c:"MG",l:'🇲🇬 Madagaskar / Madagascar'},
+  {c:"MW",l:'🇲🇼 Malawi'},
+  {c:"MY",l:'🇲🇾 Malajsie / Malaysia'},
+  {c:"MV",l:'🇲🇻 Maledivy / Maldives'},
+  {c:"ML",l:'🇲🇱 Mali'},
+  {c:"MT",l:'🇲🇹 Malta'},
+  {c:"MH",l:'🇲🇭 Marshallovy ostrovy / Marshall Islands'},
+  {c:"MR",l:'🇲🇷 Mauritánie / Mauritania'},
+  {c:"MU",l:'🇲🇺 Mauricius / Mauritius'},
+  {c:"MX",l:'🇲🇽 Mexiko / Mexico'},
+  {c:"FM",l:'🇫🇲 Mikronésie / Micronesia'},
+  {c:"MD",l:'🇲🇩 Moldavsko / Moldova'},
+  {c:"MC",l:'🇲🇨 Monako / Monaco'},
+  {c:"MN",l:'🇲🇳 Mongolsko / Mongolia'},
+  {c:"ME",l:'🇲🇪 Černá Hora / Montenegro'},
+  {c:"MA",l:'🇲🇦 Maroko / Morocco'},
+  {c:"MZ",l:'🇲🇿 Mozambik / Mozambique'},
+  {c:"MM",l:'🇲🇲 Myanmar / Burma'},
+  {c:"NA",l:'🇳🇦 Namibie / Namibia'},
+  {c:"NR",l:'🇳🇷 Nauru'},
+  {c:"NP",l:'🇳🇵 Nepál / Nepal'},
+  {c:"NL",l:'🇳🇱 Nizozemsko / Netherlands'},
+  {c:"NZ",l:'🇳🇿 Nový Zéland / New Zealand'},
+  {c:"NI",l:'🇳🇮 Nikaragua / Nicaragua'},
+  {c:"NE",l:'🇳🇪 Niger'},
+  {c:"NG",l:'🇳🇬 Nigérie / Nigeria'},
+  {c:"MK",l:'🇲🇰 Severní Makedonie / North Macedonia'},
+  {c:"NO",l:'🇳🇴 Norsko / Norway'},
+  {c:"OM",l:'🇴🇲 Omán / Oman'},
+  {c:"PK",l:'🇵🇰 Pákistán / Pakistan'},
+  {c:"PW",l:'🇵🇼 Palau'},
+  {c:"PA",l:'🇵🇦 Panama'},
+  {c:"PG",l:'🇵🇬 Papua Nová Guinea / Papua New Guinea'},
+  {c:"PY",l:'🇵🇾 Paraguay'},
+  {c:"PE",l:'🇵🇪 Peru'},
+  {c:"PH",l:'🇵🇭 Filipíny / Philippines'},
+  {c:"PL",l:'🇵🇱 Polsko / Poland'},
+  {c:"PT",l:'🇵🇹 Portugalsko / Portugal'},
+  {c:"QA",l:'🇶🇦 Katar / Qatar'},
+  {c:"RO",l:'🇷🇴 Rumunsko / Romania'},
+  {c:"RU",l:'🇷🇺 Rusko / Russia'},
+  {c:"RW",l:'🇷🇼 Rwanda'},
+  {c:"KN",l:'🇰🇳 Svatý Kryštof a Nevis / Saint Kitts'},
+  {c:"LC",l:'🇱🇨 Svatá Lucie / Saint Lucia'},
+  {c:"VC",l:'🇻🇨 Sv. Vincenc a Grenadiny / Saint Vincent'},
+  {c:"WS",l:'🇼🇸 Samoa'},
+  {c:"SM",l:'🇸🇲 San Marino'},
+  {c:"ST",l:'🇸🇹 Svatý Tomáš / Sao Tome'},
+  {c:"SA",l:'🇸🇦 Saúdská Arábie / Saudi Arabia'},
+  {c:"SN",l:'🇸🇳 Senegal'},
+  {c:"RS",l:'🇷🇸 Srbsko / Serbia'},
+  {c:"SC",l:'🇸🇨 Seychely / Seychelles'},
+  {c:"SL",l:'🇸🇱 Sierra Leone'},
+  {c:"SG",l:'🇸🇬 Singapur / Singapore'},
+  {c:"SK",l:'🇸🇰 Slovensko / Slovakia'},
+  {c:"SI",l:'🇸🇮 Slovinsko / Slovenia'},
+  {c:"SB",l:'🇸🇧 Šalamounovy ostrovy / Solomon Islands'},
+  {c:"SO",l:'🇸🇴 Somálsko / Somalia'},
+  {c:"ZA",l:'🇿🇦 Jižní Afrika / South Africa'},
+  {c:"SS",l:'🇸🇸 Jižní Súdán / South Sudan'},
+  {c:"ES",l:'🇪🇸 Španělsko / Spain'},
+  {c:"LK",l:'🇱🇰 Srí Lanka / Sri Lanka'},
+  {c:"SD",l:'🇸🇩 Súdán / Sudan'},
+  {c:"SR",l:'🇸🇷 Surinam / Suriname'},
+  {c:"SE",l:'🇸🇪 Švédsko / Sweden'},
+  {c:"CH",l:'🇨🇭 Švýcarsko / Switzerland'},
+  {c:"SY",l:'🇸🇾 Sýrie / Syria'},
+  {c:"TW",l:'🇹🇼 Tchaj-wan / Taiwan'},
+  {c:"TJ",l:'🇹🇯 Tádžikistán / Tajikistan'},
+  {c:"TZ",l:'🇹🇿 Tanzanie / Tanzania'},
+  {c:"TH",l:'🇹🇭 Thajsko / Thailand'},
+  {c:"TL",l:'🇹🇱 Východní Timor / Timor-Leste'},
+  {c:"TG",l:'🇹🇬 Togo'},
+  {c:"TO",l:'🇹🇴 Tonga'},
+  {c:"TT",l:'🇹🇹 Trinidad a Tobago / Trinidad and Tobago'},
+  {c:"TN",l:'🇹🇳 Tunisko / Tunisia'},
+  {c:"TR",l:'🇹🇷 Turecko / Turkey'},
+  {c:"TM",l:'🇹🇲 Turkmenistán / Turkmenistan'},
+  {c:"TV",l:'🇹🇻 Tuvalu'},
+  {c:"UG",l:'🇺🇬 Uganda'},
+  {c:"UA",l:'🇺🇦 Ukrajina / Ukraine'},
+  {c:"AE",l:'🇦🇪 Spojené arabské emiráty / UAE'},
+  {c:"GB",l:'🇬🇧 Velká Británie / UK'},
+  {c:"US",l:'🇺🇸 USA'},
+  {c:"UY",l:'🇺🇾 Uruguay'},
+  {c:"UZ",l:'🇺🇿 Uzbekistán / Uzbekistan'},
+  {c:"VU",l:'🇻🇺 Vanuatu'},
+  {c:"VE",l:'🇻🇪 Venezuela'},
+  {c:"VN",l:'🇻🇳 Vietnam'},
+  {c:"YE",l:'🇾🇪 Jemen / Yemen'},
+  {c:"ZM",l:'🇿🇲 Zambie / Zambia'},
+  {c:"ZW",l:'🇿🇼 Zimbabwe'},
+];
+
+var TOP = ["CZ","SK","PL","DE","AT","GB","US","FR","NL","HU","UA","RO","IT","ES","HR","RS","TR","JP","AU"];
+
+var T = {
+  cz: {
+    ey:"Ubytovací karta · Kemp 2026", h1:"Registrace<br>ubytovaných",
+    desc:"Vyplňte formulář před příjezdem do kempu. Přidejte všechny členy skupiny najednou.",
+    notice:"<strong>Skupinová registrace:</strong> Přidejte všechny členy skupiny a odešlete najednou. Každá osoba bude evidována jako samostatný záznam.",
+    sk:"Výběr kempu",
+    ks:["Kemp u hradu · stan / karavan","Relaxační kemp","Prémiové stany","Bezbariérový přístup"], sd:"Termín pobytu", arrlbl:"Datum příjezdu", deplbl:"Datum odjezdu",
+    arrnote:"Kemp otevírá v 17:00", depnote:"Kemp zavírá v 13:00",
+    editdate:"Změnit datum", hidedate:"Skrýt",
+    tn:"Číslo stanu / místa doplní pořadatel kempu po check-inu.",
+    maptit:"Mapa kempů 2026",
+    pl:"Osoby", pinfo:"Počet osob:", addlbl:"Přidat další osobu",
+    sub:"Odeslat registraci", rst:"Vymazat vše",
+    succ:"Registrace odeslána!", succsub:"Těšíme se na vás na Colours of Ostrava 2026.",
+    legal:"Odesláním souhlasíte se zpracováním osobních údajů v souladu s GDPR. Správce: Colour Production spol. s r.o.",
+    plbl:"Osoba", mainc:"(hlavní kontakt)", rmlbl:"Odebrat",
+    fn:"Jméno", ln:"Příjmení", dob:"Datum narození", idnum:"Číslo OP / pasu",
+    nat:"Státní příslušnost", natph:"Začněte psát název státu…",
+    street:"Ulice a č.p.", streetph:"Ulice a číslo popisné…",
+    city:"Město", zip:"PSČ", email:"E-mail", tel:"Telefon",
+    ftag:"Tiskopis cizince · ŘSCP č. 4/2015",
+    visa:"Číslo víza (pokud je)", abr:"Trvalé bydliště v zahraničí",
+    fnote:"Účel: Music Festival · Ubytovatel: Colour Production spol. s r.o. · Adresa: Hradní náměstí, Ostrava 710 00",
+    errname:"Vyplňte prosím všechna povinná pole (označena červeně)."
+  },
+  en: {
+    ey:"Accommodation Card · Camp 2026", h1:"Guest<br>Registration",
+    desc:"Please complete the form before arriving at camp. Add all group members at once.",
+    notice:"<strong>Group registration:</strong> Add all group members and submit at once.",
+    sk:"Select camp",
+    ks:["Camp at the castle · tent / caravan","Chill-out camp","Premium tents","Barrier-free access"], sd:"Stay dates", arrlbl:"Arrival date", deplbl:"Departure date",
+    arrnote:"Camp opens at 17:00", depnote:"Camp closes at 13:00",
+    editdate:"Change date", hidedate:"Hide",
+    tn:"Tent / pitch number will be assigned by the organiser at check-in.",
+    maptit:"Camp map 2026",
+    pl:"Guests", pinfo:"Number of guests:", addlbl:"Add another person",
+    sub:"Submit registration", rst:"Clear all",
+    succ:"Registration submitted!", succsub:"See you at Colours of Ostrava 2026.",
+    legal:"By submitting you consent to personal data processing under GDPR. Controller: Colour Production spol. s r.o.",
+    plbl:"Person", mainc:"(primary contact)", rmlbl:"Remove",
+    fn:"First name", ln:"Last name", dob:"Date of birth", idnum:"ID / Passport number",
+    nat:"Nationality", natph:"Start typing country name…",
+    street:"Street & No.", streetph:"Street and house number…",
+    city:"City", zip:"ZIP / Postcode", email:"E-mail", tel:"Phone",
+    ftag:"Foreign registration · ŘSCP No. 4/2015",
+    visa:"Visa number (if applicable)", abr:"Permanent address abroad",
+    fnote:"Purpose: Music Festival · Provider: Colour Production spol. s r.o. · Address: Hradní náměstí, Ostrava 710 00",
+    errname:"Please fill in all required fields (highlighted in red)."
+  }
+};
+
+var lang = "cz";
+var selKemp = "Kemp Slezkoostravský hrad";
+var pSeq = 0;
+var pCount = 0;
+var datesOpen = false;
+var loggedIn = false;
+var curTab = "all";
+var fText = "";
+var fKemp = "";
+var editId = null;
+var nextId = 7;
+var aTimers = {};
+var aCache = {};
+
+var DB = [
+  {id:1,kemp:"Chill Village",fn:"Jana",ln:"Kovářová",dob:"1995-03-14",idnum:"A12345678",nat:"CZ",street:"Náměstí 5",city:"Brno",zip:"602 00",email:"jana@email.cz",tel:"+420777111222",arr:"2026-07-14",dep:"2026-07-19",tent:"CV-12",foreign:false,visa:"",abroad:""},
+  {id:2,kemp:"Tent Inn",fn:"Martin",ln:"Novák",dob:"1988-07-22",idnum:"B98765432",nat:"CZ",street:"Ulice 3",city:"Praha",zip:"110 00",email:"martin@seznam.cz",tel:"+420603222333",arr:"2026-07-15",dep:"2026-07-18",tent:"TI-07",foreign:false,visa:"",abroad:""},
+  {id:3,kemp:"Kemp Slezkoostravský hrad",fn:"Sophie",ln:"Müller",dob:"1999-11-05",idnum:"DE4521893",nat:"DE",street:"Hauptstraße 12",city:"Berlin",zip:"10115",email:"sophie@gmail.com",tel:"+49151123456",arr:"2026-07-14",dep:"2026-07-19",tent:"",foreign:true,visa:"",abroad:"Hauptstraße 12, 10115 Berlin, Germany"},
+  {id:4,kemp:"ZTP Kemp",fn:"Petr",ln:"Beneš",dob:"1972-01-30",idnum:"C44556677",nat:"CZ",street:"Sadová 8",city:"Ostrava",zip:"702 00",email:"petr@email.cz",tel:"+420724999888",arr:"2026-07-14",dep:"2026-07-19",tent:"ZTP-03",foreign:false,visa:"",abroad:""},
+  {id:5,kemp:"Chill Village",fn:"Tom",ln:"Walker",dob:"2001-06-18",idnum:"GB12345678",nat:"GB",street:"12 Baker St",city:"London",zip:"NW1 6XE",email:"tom@uk.com",tel:"+447700900123",arr:"2026-07-15",dep:"2026-07-19",tent:"",foreign:true,visa:"",abroad:"12 Baker St, London NW1 6XE, UK"}
+];
+
+function g(id) { return document.getElementById(id); }
+function txt(id, v) { var e = g(id); if (e) e.textContent = v; }
+function htm(id, v) { var e = g(id); if (e) e.innerHTML = v; }
+function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fd(d) { if (!d) return "—"; var p = String(d).split("-"); return p.length === 3 ? p[2]+"."+p[1]+"."+p[0] : d; }
+
+// LANG
+function setLang(l) {
+  lang = l;
+  var t = T[l];
+  document.querySelectorAll(".lbtn").forEach(function(b) { b.classList.toggle("on", b.id === "lb-"+l); });
+  document.documentElement.lang = l;
+  txt("t-ey", t.ey);
+  htm("t-h1", t.h1);
+  txt("t-desc", t.desc);
+  htm("t-notice", t.notice);
+  txt("t-sk", t.sk); txt("t-sd", t.sd);
+  var ksEls = document.querySelectorAll(".ks");
+  for (var i = 0; i < ksEls.length && i < t.ks.length; i++) { ksEls[i].textContent = t.ks[i]; }
+  txt("t-arrlbl", t.arrlbl); txt("t-deplbl", t.deplbl);
+  txt("t-arrnote", t.arrnote); txt("t-depnote", t.depnote);
+  txt("dedit", datesOpen ? t.hidedate : t.editdate);
+  txt("t-tn", t.tn); txt("t-maptit", t.maptit);
+  txt("t-pl", t.pl); txt("t-pinfo", t.pinfo);
+  txt("t-addlbl", t.addlbl); txt("t-sub", t.sub); txt("t-rst", t.rst);
+  txt("t-legal", t.legal);
+  document.querySelectorAll(".pcard").forEach(function(c) {
+    updCardLang(c, parseInt(c.dataset.pid));
+  });
+}
+
+// VIEW
+function showView(v) {
+  document.querySelectorAll(".view").forEach(function(e) { e.classList.remove("on"); });
+  g("view-"+v).classList.add("on");
+  document.querySelectorAll(".ntab").forEach(function(e) { e.classList.remove("on"); });
+  g("nt-"+v).classList.add("on");
+  if (v === "admin") {
+    if (loggedIn) { g("loginview").style.display = "none"; g("adminapp").style.display = "block"; renderAdmin(); }
+    else { g("loginview").style.display = "block"; g("adminapp").style.display = "none"; }
+  }
+}
+
+// KEMP
+function pickKemp(el) {
+  document.querySelectorAll(".kp").forEach(function(k) { k.classList.remove("on"); });
+  el.classList.add("on");
+  selKemp = el.dataset.kemp;
+}
+
+// DATES
+function toggleDates() {
+  datesOpen = !datesOpen;
+  g("dinputs").classList.toggle("on", datesOpen);
+  txt("dedit", datesOpen ? T[lang].hidedate : T[lang].editdate);
+}
+function updDates() {
+  var a = g("g-arr").value, d = g("g-dep").value;
+  function fmt(s) { if (!s) return "—"; var p = s.split("-"); return parseInt(p[2])+". "+parseInt(p[1])+". "+p[0]; }
+  if (a) g("arrdisp").textContent = fmt(a);
+  if (d) g("depdisp").textContent = fmt(d);
+}
+
+// COUNTRY AUTOCOMPLETE
+function mkNat(pid) {
+  return '<div style="position:relative" id="cw-'+pid+'">'
+    + '<input type="text" id="cn-'+pid+'" placeholder="'+T[lang].natph+'" autocomplete="off"'
+    + ' oninput="cSearch('+pid+')" onfocus="cFocus('+pid+')" onblur="cBlur('+pid+')" onkeydown="cKey(event,'+pid+')">'
+    + '<input type="hidden" id="cc-'+pid+'" value="CZ">'
+    + '<div class="drop" id="cd-'+pid+'"></div>'
+    + '</div>';
+}
+
+function cSearch(pid) {
+  var val = (g("cn-"+pid) ? g("cn-"+pid).value : "") || "";
+  if (val.length < 1) { cFocus(pid); return; }
+  var q = val.toLowerCase();
+  var res = COUNTRIES.filter(function(c) { return c.l.toLowerCase().indexOf(q) !== -1 || c.c.toLowerCase().indexOf(q) !== -1; }).slice(0, 10);
+  cRender(pid, res);
+}
+
+function cFocus(pid) {
+  var val = g("cn-"+pid) ? g("cn-"+pid).value : "";
+  if (val && val.length >= 1) { cSearch(pid); return; }
+  var tops = [];
+  for (var i = 0; i < TOP.length; i++) {
+    for (var j = 0; j < COUNTRIES.length; j++) {
+      if (COUNTRIES[j].c === TOP[i]) { tops.push(COUNTRIES[j]); break; }
+    }
+  }
+  cRender(pid, tops);
+}
+
+function cRender(pid, list) {
+  var dd = g("cd-"+pid);
+  if (!dd) return;
+  if (!list.length) { dd.classList.remove("on"); return; }
+  dd._data = list;
+  var html = "";
+  for (var i = 0; i < list.length; i++) {
+    html += '<div class="dopt" data-idx="'+i+'">'
+      + esc(list[i].l) + '<span class="dcode">'+esc(list[i].c)+'</span></div>';
+  }
+  dd.innerHTML = html;
+  dd.querySelectorAll(".dopt").forEach(function(opt) {
+    opt.addEventListener("mousedown", function(e) {
+      e.preventDefault();
+      var r = dd._data[parseInt(opt.dataset.idx)];
+      if (r) cPick(pid, r.c, r.l);
+    });
+  });
+  dd.classList.add("on");
+}
+
+function cPick(pid, code, label) {
+  var inp = g("cn-"+pid); if (inp) { inp.value = label; inp.classList.remove("err"); }
+  var hid = g("cc-"+pid); if (hid) hid.value = code;
+  var dd = g("cd-"+pid); if (dd) dd.classList.remove("on");
+  var isFo = code !== "CZ" && code !== "SK";
+  var fb = g("fb-"+pid); if (fb) fb.classList.toggle("on", isFo);
+  updSum(pid);
+}
+
+function cBlur(pid) {
+  setTimeout(function() { var d = g("cd-"+pid); if (d) d.classList.remove("on"); }, 200);
+}
+
+function cKey(e, pid) {
+  var dd = g("cd-"+pid);
+  if (!dd || !dd.classList.contains("on")) return;
+  var opts = dd.querySelectorAll(".dopt");
+  var cur = dd.querySelector(".dopt.hi");
+  var idx = cur ? Array.prototype.indexOf.call(opts, cur) : -1;
+  if (e.key === "ArrowDown") { e.preventDefault(); if (cur) cur.classList.remove("hi"); var nx = opts[Math.min(idx+1, opts.length-1)]; if (nx) nx.classList.add("hi"); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); if (cur) cur.classList.remove("hi"); var nx = opts[Math.max(idx-1, 0)]; if (nx) nx.classList.add("hi"); }
+  else if (e.key === "Enter" && cur) { e.preventDefault(); cur.dispatchEvent(new MouseEvent("mousedown")); }
+  else if (e.key === "Escape") { dd.classList.remove("on"); }
+}
+
+function getNat(pid) { var e = g("cc-"+pid); return e ? e.value : "CZ"; }
+
+// ADDRESS AUTOCOMPLETE
+function mkAddr(pid) {
+  return '<div style="position:relative">'
+    + '<input type="text" id="as-'+pid+'" placeholder="'+T[lang].streetph+'" autocomplete="off"'
+    + ' oninput="aSearch('+pid+')" onblur="aBlur('+pid+')" onkeydown="aKey(event,'+pid+')">'
+    + '<div class="drop" id="ad-'+pid+'"></div>'
+    + '</div>';
+}
+
+function aSearch(pid) {
+  var val = g("as-"+pid) ? g("as-"+pid).value : "";
+  clearTimeout(aTimers[pid]);
+  if (val.length < 3) { var d = g("ad-"+pid); if (d) d.classList.remove("on"); return; }
+  var dd = g("ad-"+pid);
+  if (dd) { dd.innerHTML = '<div class="dload">Hledám…</div>'; dd.classList.add("on"); }
+  aTimers[pid] = setTimeout(function() {
+    var key = val.toLowerCase();
+    if (aCache[key]) { aRender(pid, aCache[key]); return; }
+    var ctrl = new AbortController();
+    setTimeout(function() { ctrl.abort(); }, 5000);
+    fetch("https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&q=" + encodeURIComponent(val) + "&accept-language=cs,en", {
+      signal: ctrl.signal,
+      headers: {"Accept": "application/json"}
+    })
+      .then(function(r) { if (!r.ok) throw new Error("err"); return r.json(); })
+      .then(function(data) {
+        if (!Array.isArray(data)) throw new Error("bad data");
+        aCache[key] = data;
+        aRender(pid, data);
+      })
+      .catch(function(err) {
+        if (err && err.name === "AbortError") return; // timeout, silently ignore
+        var d = g("ad-"+pid);
+        if (d) { d.innerHTML = '<div class="dload">Služba dočasně nedostupná</div>'; }
+      });
+  }, 420);
+}
+
+function aRender(pid, data) {
+  var dd = g("ad-"+pid);
+  if (!dd) return;
+  if (!data || !data.length) {
+    dd.innerHTML = '<div class="dload">Adresa nenalezena</div>';
+    return;
+  }
+  dd._data = [];
+  var html = "";
+  for (var i = 0; i < data.length; i++) {
+    var item = data[i];
+    var a = item.address || {};
+    var st = ((a.road || a.pedestrian || a.footway || "") + (a.house_number ? " " + a.house_number : "")).trim();
+    var ci = a.city || a.town || a.village || a.municipality || "";
+    var zp = a.postcode || "";
+    var co = a.country || "";
+    var main = st || item.display_name.split(",")[0];
+    var sub = [ci, zp, co].filter(function(x) { return x; }).join(", ");
+    dd._data.push({st: st, ci: ci, zp: zp});
+    html += '<div class="dopt" data-idx="'+i+'"><div class="aopt-m">'+esc(main)+'</div><div class="aopt-s">'+esc(sub)+'</div></div>';
+  }
+  dd.innerHTML = html;
+  dd.querySelectorAll(".dopt").forEach(function(opt) {
+    opt.addEventListener("mousedown", function(e) {
+      e.preventDefault();
+      var r = dd._data[parseInt(opt.dataset.idx)];
+      if (r) aPick(pid, r.st, r.ci, r.zp);
+    });
+  });
+  dd.classList.add("on");
+}
+
+function aPick(pid, street, city, zip) {
+  var si = g("as-"+pid); if (si) { si.value = street; si.classList.remove("err"); }
+  var ci = g("ac-"+pid); if (ci) { ci.value = city; ci.classList.remove("err"); }
+  var zi = g("az-"+pid); if (zi) { zi.value = zip; zi.classList.remove("err"); }
+  var dd = g("ad-"+pid); if (dd) dd.classList.remove("on");
+  updSum(pid);
+}
+
+function aBlur(pid) { setTimeout(function() { var d = g("ad-"+pid); if (d) d.classList.remove("on"); }, 220); }
+
+function aKey(e, pid) {
+  var dd = g("ad-"+pid);
+  if (!dd || !dd.classList.contains("on")) return;
+  var opts = dd.querySelectorAll(".dopt");
+  var cur = dd.querySelector(".dopt.hi");
+  var idx = cur ? Array.prototype.indexOf.call(opts, cur) : -1;
+  if (e.key === "ArrowDown") { e.preventDefault(); if (cur) cur.classList.remove("hi"); var nx = opts[Math.min(idx+1, opts.length-1)]; if (nx) nx.classList.add("hi"); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); if (cur) cur.classList.remove("hi"); var nx = opts[Math.max(idx-1, 0)]; if (nx) nx.classList.add("hi"); }
+  else if (e.key === "Enter" && cur) { e.preventDefault(); cur.dispatchEvent(new MouseEvent("mousedown")); }
+  else if (e.key === "Escape") { dd.classList.remove("on"); }
+}
+
+// PERSON CARDS
+function addPerson() {
+  pSeq++;
+  pCount++;
+  var pid = pSeq;
+  var isFirst = (pCount === 1);
+  var t = T[lang];
+  var div = document.createElement("div");
+  div.className = "pcard open" + (isFirst ? " first" : "");
+  div.dataset.pid = pid;
+  div.id = "pcard-"+pid;
+  var mainTag = isFirst ? ' <span style="font-size:11px;color:var(--mu);font-family:Barlow,sans-serif;font-weight:300;text-transform:none;letter-spacing:0" id="pmain-'+pid+'">'+t.mainc+'</span>' : '';
+  var rmBtn = isFirst ? "" : '<button class="prm" onclick="rmPerson('+pid+');event.stopPropagation()">✕ <span class="rmlbl">'+t.rmlbl+'</span></button>';
+  div.innerHTML =
+    '<div class="phead" onclick="togCard('+pid+')">'
+    + '<div class="ptitle">'
+    + '<div class="pnum">'+pid+'</div>'
+    + '<div>'
+    + '<div class="ptxt" id="ptxt-'+pid+'">'+t.plbl+' '+pid+mainTag+'</div>'
+    + '<div class="psum" id="psum-'+pid+'">—</div>'
+    + '</div>'
+    + '</div>'
+    + '<div class="pacts">'
+    + rmBtn
+    + '<button class="ptog" onclick="togCard('+pid+');event.stopPropagation()">▾</button>'
+    + '</div>'
+    + '</div>'
+    + '<div class="pbody">'
+    + '<div class="frow"><div class="field"><label><span class="l-fn">'+t.fn+'</span><span class="req">*</span></label><input type="text" id="fn-'+pid+'" placeholder="Jan" oninput="updSum('+pid+')" autocomplete="given-name"></div>'
+    + '<div class="field"><label><span class="l-ln">'+t.ln+'</span><span class="req">*</span></label><input type="text" id="ln-'+pid+'" placeholder="Novák" oninput="updSum('+pid+')" autocomplete="family-name"></div></div>'
+    + '<div class="frow"><div class="field"><label><span class="l-dob">'+t.dob+'</span><span class="req">*</span></label><input type="date" id="dob-'+pid+'"></div>'
+    + '<div class="field"><label><span class="l-id">'+t.idnum+'</span><span class="req">*</span></label><input type="text" id="id-'+pid+'" placeholder="123456789"></div></div>'
+    + '<div class="frow one"><div class="field"><label><span class="l-nat">'+t.nat+'</span><span class="req">*</span></label>'+mkNat(pid)+'</div></div>'
+    + '<div class="frow one"><div class="field"><label><span class="l-st">'+t.street+'</span><span class="req">*</span></label>'+mkAddr(pid)+'</div></div>'
+    + '<div class="frow czp"><div class="field"><label><span class="l-ci">'+t.city+'</span><span class="req">*</span></label><input type="text" id="ac-'+pid+'" placeholder="Praha" autocomplete="address-level2"></div>'
+    + '<div class="field"><label><span class="l-zp">'+t.zip+'</span><span class="req">*</span></label><input type="text" id="az-'+pid+'" placeholder="110 00" autocomplete="postal-code"></div></div>'
+    + '<div class="frow"><div class="field"><label><span class="l-em">'+t.email+'</span><span class="req">*</span></label><input type="email" id="em-'+pid+'" placeholder="jan@email.cz" autocomplete="email"></div>'
+    + '<div class="field"><label><span class="l-tel">'+t.tel+'</span><span class="req">*</span></label><input type="tel" id="tel-'+pid+'" placeholder="+420 777…" autocomplete="tel"></div></div>'
+    + '<div class="forb" id="fb-'+pid+'">'
+    + '<div class="ftag"><span class="l-ftag">'+t.ftag+'</span></div>'
+    + '<div class="frow"><div class="field"><label class="l-visa">'+t.visa+'</label><input type="text" id="visa-'+pid+'" placeholder="—"></div>'
+    + '<div class="field"><label class="l-abr">'+t.abr+'</label><input type="text" id="abr-'+pid+'" placeholder="Street, City, Country"></div></div>'
+    + '<p class="fnote l-fnote">'+t.fnote+'</p>'
+    + '</div>'
+    + '</div>';
+  g("pcont").appendChild(div);
+  g("pcnt").textContent = pCount;
+  // Set default CZ
+  setTimeout(function() {
+    var cz = null;
+    for (var i = 0; i < COUNTRIES.length; i++) { if (COUNTRIES[i].c === "CZ") { cz = COUNTRIES[i]; break; } }
+    if (cz) {
+      var inp = g("cn-"+pid); if (inp) inp.value = cz.l;
+      var hid = g("cc-"+pid); if (hid) hid.value = "CZ";
+    }
+  }, 30);
+  if (!isFirst) {
+    setTimeout(function() { div.scrollIntoView({behavior:"smooth", block:"nearest"}); }, 100);
+  }
+}
+
+function togCard(pid) {
+  var c = g("pcard-"+pid);
+  if (c) c.classList.toggle("open");
+}
+
+function updSum(pid) {
+  var fn = g("fn-"+pid) ? g("fn-"+pid).value : "";
+  var ln = g("ln-"+pid) ? g("ln-"+pid).value : "";
+  var s = g("psum-"+pid);
+  if (s) s.textContent = (fn+" "+ln).trim() || "—";
+}
+
+function updCardLang(card, pid) {
+  var t = T[lang];
+  var isFirst = card.classList.contains("first");
+  var ptxt = g("ptxt-"+pid);
+  if (ptxt) {
+    var mainTag = isFirst ? ' <span style="font-size:11px;color:var(--mu);font-family:Barlow,sans-serif;font-weight:300;text-transform:none;letter-spacing:0" id="pmain-'+pid+'">'+t.mainc+'</span>' : '';
+    ptxt.innerHTML = t.plbl+" "+pid+mainTag;
+  }
+  var rml = card.querySelector(".rmlbl"); if (rml) rml.textContent = t.rmlbl;
+  var lmap = {".l-fn":t.fn,".l-ln":t.ln,".l-dob":t.dob,".l-id":t.idnum,".l-nat":t.nat,
+    ".l-st":t.street,".l-ci":t.city,".l-zp":t.zip,".l-em":t.email,".l-tel":t.tel,
+    ".l-ftag":t.ftag,".l-visa":t.visa,".l-abr":t.abr,".l-fnote":t.fnote};
+  Object.keys(lmap).forEach(function(sel) {
+    card.querySelectorAll(sel).forEach(function(el) { el.textContent = lmap[sel]; });
+  });
+  var ni = card.querySelector('input[id^="cn-"]'); if (ni) ni.placeholder = t.natph;
+  var si = card.querySelector('input[id^="as-"]'); if (si) si.placeholder = t.streetph;
+}
+
+function rmPerson(pid) {
+  var card = g("pcard-"+pid);
+  if (!card) return;
+  card.style.opacity = "0";
+  card.style.transform = "translateY(-5px)";
+  card.style.transition = "opacity .2s, transform .2s";
+  setTimeout(function() { card.remove(); pCount--; g("pcnt").textContent = pCount; }, 220);
+}
+
+// SUBMIT
+function submitAll() {
+  g("errbox").classList.remove("on");
+  document.querySelectorAll("input.err").forEach(function(e) { e.classList.remove("err"); });
+  var cards = document.querySelectorAll(".pcard");
+  var toAdd = [];
+  var hasErr = false;
+  var firstErr = null;
+
+  for (var ci = 0; ci < cards.length; ci++) {
+    var card = cards[ci];
+    var pid = parseInt(card.dataset.pid);
+    var cardErr = false;
+
+    function chk(id) {
+      var el = g(id);
+      if (!el) return "";
+      var v = el.value.trim();
+      if (!v) { el.classList.add("err"); cardErr = true; hasErr = true; }
+      else { el.classList.remove("err"); }
+      return v;
+    }
+
+    var fn_  = chk("fn-"+pid);
+    var ln_  = chk("ln-"+pid);
+    var dob_ = chk("dob-"+pid);
+    var id_  = chk("id-"+pid);
+    var natCode = getNat(pid);
+    var natLabel = g("cn-"+pid) ? g("cn-"+pid).value.trim() : "";
+    if (!natLabel) {
+      var ni = g("cn-"+pid); if (ni) { ni.classList.add("err"); cardErr = true; hasErr = true; }
+    } else {
+      var ni = g("cn-"+pid); if (ni) ni.classList.remove("err");
+    }
+    var st_  = chk("as-"+pid);
+    var ci_  = chk("ac-"+pid);
+    var zp_  = chk("az-"+pid);
+    var em_  = chk("em-"+pid);
+    var tel_ = chk("tel-"+pid);
+    var isFo = natCode !== "CZ" && natCode !== "SK";
+    var visa_ = "", abr_ = "";
+    if (isFo) { visa_ = chk("visa-"+pid); abr_ = chk("abr-"+pid); }
+
+    if (cardErr) { card.classList.add("open"); if (!firstErr) firstErr = card; }
+
+    if (!cardErr) {
+      toAdd.push({
+        id: nextId++, kemp: selKemp,
+        fn: fn_, ln: ln_, dob: dob_, idnum: id_,
+        nat: natCode, street: st_, city: ci_, zip: zp_,
+        email: em_, tel: tel_,
+        arr: g("g-arr").value, dep: g("g-dep").value,
+        tent: "", foreign: isFo, visa: visa_, abroad: abr_
+      });
+    }
+  }
+
+  if (hasErr) {
+    txt("errbox", T[lang].errname);
+    g("errbox").classList.add("on");
+    if (firstErr) firstErr.scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
+
+  for (var i = 0; i < toAdd.length; i++) { DB.push(toAdd[i]); }
+  var cnt = toAdd.length;
+  var succTxt = lang === "cz"
+    ? "Registrace odeslána! Zaregistrováno "+cnt+(cnt===1?" osoba":cnt<5?" osoby":" osob")+"."
+    : T[lang].succ+" "+cnt+" person"+(cnt>1?"s":"")+" registered.";
+  txt("t-succ", succTxt);
+  txt("t-succsub", T[lang].succsub);
+  g("succbox").classList.add("on");
+  g("succbox").scrollIntoView({behavior:"smooth", block:"nearest"});
+  resetAll();
+  setTimeout(function() { g("succbox").classList.remove("on"); }, 8000);
+}
+
+function resetAll() {
+  g("pcont").innerHTML = "";
+  pSeq = 0; pCount = 0;
+  addPerson();
+  g("g-arr").value = "2026-07-14";
+  g("g-dep").value = "2026-07-19";
+  updDates();
+  g("errbox").classList.remove("on");
+  if (datesOpen) { datesOpen = false; g("dinputs").classList.remove("on"); txt("dedit", T[lang].editdate); }
+}
+
+// ADMIN AUTH
+function doLogin() {
+  var u = g("l-user").value.trim();
+  var p = g("l-pass").value;
+  if (u === "admin" && p === "Colours2026!") {
+    loggedIn = true;
+    txt("a-user", u);
+    g("loginview").style.display = "none";
+    g("adminapp").style.display = "block";
+    renderAdmin();
+  } else {
+    txt("loginerr", "Špatné jméno nebo heslo.");
+  }
+}
+function doLogout() {
+  loggedIn = false;
+  g("adminapp").style.display = "none";
+  g("loginview").style.display = "block";
+  g("l-pass").value = "";
+}
+g("l-pass").addEventListener("keydown", function(e) { if (e.key === "Enter") doLogin(); });
+
+// ADMIN
+function filtered() {
+  var d = curTab === "foreign" ? DB.filter(function(r) { return r.foreign; }) : DB.slice();
+  if (fKemp) d = d.filter(function(r) { return r.kemp === fKemp; });
+  if (fText) {
+    var q = fText.toLowerCase();
+    d = d.filter(function(r) {
+      return (r.fn+" "+r.ln).toLowerCase().indexOf(q) !== -1
+        || (r.tent||"").toLowerCase().indexOf(q) !== -1
+        || (r.email||"").toLowerCase().indexOf(q) !== -1
+        || (r.idnum||"").toLowerCase().indexOf(q) !== -1;
+    });
+  }
+  return d;
+}
+function renderAdmin() { renderStats(); renderTable(); }
+function renderStats() {
+  var tot = DB.length;
+  var fo = DB.filter(function(r) { return r.foreign; }).length;
+  var kc = {};
+  for (var i = 0; i < DB.length; i++) { var k = DB[i].kemp; kc[k] = (kc[k]||0)+1; }
+  g("srow").innerHTML = sc(tot,"Celkem","")+sc(fo,"Cizinci","wa")+sc(tot-fo,"Domácí","ok")
+    +sc(kc["Kemp Slezkoostravský hrad"]||0,"S. hrad","bl")
+    +sc(kc["Chill Village"]||0,"Chill Village","bl")
+    +sc(kc["Tent Inn"]||0,"Tent Inn","bl")
+    +sc(kc["ZTP Kemp"]||0,"ZTP Kemp","bl");
+}
+function sc(v,l,c) { return '<div class="sc"><div class="sv '+c+'">'+v+'</div><div class="sl">'+l+'</div></div>'; }
+function renderTable() {
+  var data = filtered();
+  var isFo = curTab === "foreign";
+  var cols = isFo
+    ? ["Jméno","Příjmení","Dat.nar.","Stát","Č.dokladu","Č.víza","Adresa v zahraničí","Pobyt od","Pobyt do","Kemp","Akce"]
+    : ["Jméno","Příjmení","Dat.nar.","OP/Pas","Email","Telefon","Kemp","Stan","Příjezd","Odjezd","Typ","Akce"];
+  g("thead").innerHTML = "<tr>"+cols.map(function(c){return"<th>"+c+"</th>";}).join("")+"</tr>";
+  if (!data.length) { g("empty").style.display="block"; g("tbody").innerHTML=""; return; }
+  g("empty").style.display = "none";
+  g("tbody").innerHTML = data.map(function(r) {
+    var rc = r.foreign ? "fr" : "";
+    var badge = r.foreign ? '<span class="badge bfo">'+esc(r.nat)+'</span>' : '<span class="badge bcz">CZ/SK</span>';
+    var kemp = '<span class="badge bke">'+esc((r.kemp||"").replace("Kemp ",""))+'</span>';
+    var tent = r.tent ? '<span class="tv">'+esc(r.tent)+'</span>' : '<span class="te">—</span>';
+    var acts = '<button class="ab" onclick="openEdit('+r.id+')">upravit</button><button class="ab d" onclick="delR('+r.id+')">smazat</button>';
+    if (isFo) return '<tr class="'+rc+'"><td>'+esc(r.fn)+'</td><td>'+esc(r.ln)+'</td><td>'+fd(r.dob)+'</td><td>'+badge+'</td><td>'+esc(r.idnum||"—")+'</td><td>'+esc(r.visa||"—")+'</td><td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(r.abroad||"—")+'</td><td>'+fd(r.arr)+'</td><td>'+fd(r.dep)+'</td><td>'+kemp+'</td><td>'+acts+'</td></tr>';
+    return '<tr class="'+rc+'"><td>'+esc(r.fn)+'</td><td>'+esc(r.ln)+'</td><td>'+fd(r.dob)+'</td><td>'+esc(r.idnum||"—")+'</td><td style="font-size:12px">'+esc(r.email||"—")+'</td><td>'+esc(r.tel||"—")+'</td><td>'+kemp+'</td><td>'+tent+'</td><td>'+fd(r.arr)+'</td><td>'+fd(r.dep)+'</td><td>'+badge+'</td><td>'+acts+'</td></tr>';
+  }).join("");
+}
+function switchTab(t, el) {
+  curTab = t;
+  document.querySelectorAll(".tabi").forEach(function(x){x.classList.remove("on");});
+  el.classList.add("on");
+  renderTable();
+}
+function doFilter(q) { fText = q; renderTable(); }
+function doKF(k) { fKemp = k; renderTable(); }
+function delR(id) {
+  if (!confirm("Opravdu smazat?")) return;
+  DB = DB.filter(function(r) { return r.id !== id; });
+  renderAdmin();
+}
+function openEdit(id) {
+  editId = id;
+  var r = DB.filter(function(x) { return x.id===id; })[0];
+  if (!r) return;
+  txt("mtitle", "Upravit: "+r.fn+" "+r.ln);
+  g("mbody").innerHTML = buildMo(r);
+  g("modal").classList.add("on");
+}
+function openAdd() {
+  editId = null;
+  txt("mtitle", "Přidat ručně");
+  g("mbody").innerHTML = buildMo({});
+  g("modal").classList.add("on");
+}
+function buildMo(r) {
+  var ks = ["Kemp Slezkoostravský hrad","Chill Village","Tent Inn","ZTP Kemp"];
+  var ko = ks.map(function(k){return"<option"+(r.kemp===k?" selected":"")+">"+k+"</option>";}).join("");
+  var no = COUNTRIES.map(function(c){return'<option value="'+c.c+'"'+(r.nat===c.c?" selected":"")+'>'+c.l+'</option>';}).join("");
+  return mf("Jméno","m-fn",r.fn)+mf("Příjmení","m-ln",r.ln)+mf("Datum nar.","m-dob",r.dob,"date")+mf("OP/Pas","m-id",r.idnum)
+    +mf("Email","m-em",r.email,"email")+mf("Telefon","m-tel",r.tel)
+    +mf("Ulice","m-st",r.street,"text",false)+mf("Město","m-ci",r.city,"text",false)+mf("PSČ","m-zp",r.zip,"text",false)
+    +'<div class="mf thi"><label>Stan / místo ★</label><input id="m-tent" value="'+esc(r.tent||"")+'" placeholder="A-042"></div>'
+    +'<div class="mf"><label>Kemp</label><select id="m-kemp">'+ko+"</select></div>"
+    +'<div class="mf"><label>Státní příslušnost</label><select id="m-nat" style="font-size:13px">'+no+"</select></div>"
+    +mf("Č.víza","m-visa",r.visa)+mf("Adresa v zahraničí","m-abr",r.abroad,"text",true)
+    +mf("Příjezd","m-arr",r.arr||"2026-07-14","date")+mf("Odjezd","m-dep",r.dep||"2026-07-19","date");
+}
+function mf(l, id, v, t, full) {
+  t = t || "text";
+  return '<div class="mf'+(full?" full":"")+'"><label>'+l+'</label><input type="'+t+'" id="'+id+'" value="'+esc(v||"")+'"></div>';
+}
+function saveMo() {
+  var nat = g("m-nat") ? g("m-nat").value : "CZ";
+  var d = {
+    fn: g("m-fn")?g("m-fn").value.trim():"", ln: g("m-ln")?g("m-ln").value.trim():"",
+    dob: g("m-dob")?g("m-dob").value:"", idnum: g("m-id")?g("m-id").value.trim():"",
+    email: g("m-em")?g("m-em").value.trim():"", tel: g("m-tel")?g("m-tel").value.trim():"",
+    street: g("m-st")?g("m-st").value.trim():"", city: g("m-ci")?g("m-ci").value.trim():"",
+    zip: g("m-zp")?g("m-zp").value.trim():"",
+    arr: g("m-arr")?g("m-arr").value:"", dep: g("m-dep")?g("m-dep").value:"",
+    tent: g("m-tent")?g("m-tent").value.trim():"",
+    kemp: g("m-kemp")?g("m-kemp").value:"",
+    nat: nat, foreign: nat!=="CZ"&&nat!=="SK",
+    visa: g("m-visa")?g("m-visa").value.trim():"",
+    abroad: g("m-abr")?g("m-abr").value.trim():""
+  };
+  if (editId) {
+    var idx = -1;
+    for (var i = 0; i < DB.length; i++) { if (DB[i].id===editId){idx=i;break;} }
+    if (idx > -1) { for (var k in d) { DB[idx][k] = d[k]; } }
+  } else {
+    d.id = nextId++;
+    DB.push(d);
+  }
+  closeMo();
+  renderAdmin();
+}
+function closeMo() { g("modal").classList.remove("on"); editId = null; }
+g("modal").addEventListener("click", function(e) { if (e.target === g("modal")) closeMo(); });
+function expCSV(type) {
+  var data = type==="foreign" ? DB.filter(function(r){return r.foreign;}) : DB;
+  if (!data.length) { alert("Žádné záznamy."); return; }
+  var h, rows;
+  if (type === "foreign") {
+    h = ["Příjmení","Jméno","Datum nar.","Stát","Č.dokladu","Č.víza","Adresa v zahraničí","Pobyt od","Pobyt do","Kemp","Ubytovatel","Adresa v ČR","Účel"];
+    rows = data.map(function(r){return[r.ln,r.fn,r.dob,r.nat,r.idnum,r.visa,r.abroad,r.arr,r.dep,r.kemp,"Colour Production spol. s r.o.","Hradní náměstí, Ostrava 710 00","Music Festival"];});
+  } else {
+    h = ["Jméno","Příjmení","Datum nar.","OP/Pas","Email","Telefon","Ulice","Město","PSČ","Kemp","Stan","Příjezd","Odjezd","Stát","Cizinec"];
+    rows = data.map(function(r){return[r.fn,r.ln,r.dob,r.idnum,r.email,r.tel,r.street||"",r.city||"",r.zip||"",r.kemp,r.tent,r.arr,r.dep,r.nat,r.foreign?"ANO":"NE"];});
+  }
+  var csv = [h].concat(rows).map(function(row){
+    return row.map(function(c){return '"'+String(c||"").replace(/"/g,'""')+'"';}).join(",");
+  }).join("\r\n");
+  var filename = "colours-kemp-"+(type==="foreign"?"cizinci-":"hoste-")+new Date().toISOString().slice(0,10)+".csv";
+  var blob = new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8"});
+  // Safari-safe download
+  if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+    window.navigator.msSaveOrOpenBlob(blob, filename);
+  } else {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.style.display = "none";
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 200);
+  }
+}
+
+// INIT
+addPerson();
+</script>
+</body>
+</html>
